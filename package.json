@@ -1,0 +1,17 @@
+{
+  "name": "cvmaker",
+  "version": "1.0.0",
+  "description": "Tailor CVs to job offers with safe, fact-preserving transformations",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "cv",
+    "resume",
+    "ats"
+  ],
+  "author": "",
+  "license": "ISC"
+}

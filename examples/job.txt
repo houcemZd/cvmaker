@@ -1,0 +1,15 @@
+Senior Full-Stack Engineer
+
+Responsibilities:
+- Build scalable backend APIs and services.
+- Collaborate with product and design teams.
+- Improve deployment reliability.
+
+Required qualifications:
+- Strong experience with Node.js and JavaScript.
+- Experience with REST APIs and PostgreSQL.
+- Familiarity with Docker and CI/CD.
+
+Preferred:
+- Experience in ATS products.
+- Knowledge of frontend frameworks like React.
