@@ -2,6 +2,27 @@
 
 CLI app that tailors a structured CV to job offers and tracks multi-job applications.
 
+## Vercel deployment
+
+This app is deployable on Vercel via `/home/runner/work/cvmaker/cvmaker/api/index.js`.
+
+### Runtime and endpoints
+
+- Runtime: `nodejs20.x` from `/home/runner/work/cvmaker/cvmaker/vercel.json`
+- Health: `GET /api`
+- API: `POST /api` with JSON body `{ "command": "...", "args": { ... } }`
+
+### Durable storage on Vercel
+
+Vercel's function filesystem is ephemeral. For durable state, configure Vercel KV REST:
+
+- `CVMAKER_STORAGE_MODE=kv`
+- `KV_REST_API_URL=<vercel-kv-rest-url>`
+- `KV_REST_API_TOKEN=<vercel-kv-rest-token>`
+- Optional: `CVMAKER_KV_PREFIX=cvmaker`
+
+Local development still uses filesystem paths by default.
+
 ## Features
 
 - Tailor one CV to one job source (text, URL, PDF).
@@ -39,6 +60,27 @@ cd /home/runner/work/cvmaker/cvmaker
 
 ```bash
 npm start -- --cv examples/cv.json --job examples/job.txt --tone ats --formats md,pdf,docx
+```
+
+### HTTP API usage
+
+```bash
+curl -X POST http://localhost:3000/api \
+  -H "content-type: application/json" \
+  -d '{
+    "command": "tailor",
+    "args": {
+      "cvData": {
+        "summary": "Node.js developer",
+        "skills": ["Node.js", "JavaScript"],
+        "experience": [],
+        "projects": [],
+        "education": []
+      },
+      "jobText": "Required: Node.js JavaScript",
+      "formats": "md"
+    }
+  }'
 ```
 
 ### Discover jobs into inbox
@@ -82,6 +124,7 @@ npm start -- apply --id <jobId> --confirm YES_APPLY --note "submitted manually"
 
 - Inbox file: `/home/runner/work/cvmaker/cvmaker/data/jobs-inbox.json`
 - Tailored outputs: `/home/runner/work/cvmaker/cvmaker/versions/<timestamp-job>/`
+- In KV mode, inbox and tailored outputs are stored as `kv://<prefix>:...` records.
 
 Each tailored folder includes:
 
