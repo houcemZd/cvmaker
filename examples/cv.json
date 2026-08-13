@@ -1,0 +1,39 @@
+{
+  "summary": "Full-stack developer with 5 years of experience building web applications and APIs.",
+  "skills": ["JavaScript", "Node.js", "React", "REST API", "PostgreSQL", "Docker"],
+  "experience": [
+    {
+      "role": "Software Engineer",
+      "company": "Acme Corp",
+      "bullets": [
+        "Built and maintained Node.js microservices for customer workflows.",
+        "Implemented REST APIs consumed by React frontends.",
+        "Containerized services with Docker and improved deployment consistency."
+      ]
+    },
+    {
+      "role": "Frontend Developer",
+      "company": "Beta Studio",
+      "bullets": [
+        "Developed responsive user interfaces in React.",
+        "Collaborated with backend teams to integrate APIs."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Candidate Tracker",
+      "description": "A web app for tracking candidate pipelines.",
+      "bullets": [
+        "Designed PostgreSQL schema for recruitment workflows.",
+        "Built dashboard widgets for operational insights."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "BSc Computer Science",
+      "school": "University X"
+    }
+  ]
+}
