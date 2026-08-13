@@ -4,8 +4,8 @@ const STOPWORDS = new Set([
 
 function stripHtml(input) {
   return input
-    .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script[\s\S]*?>/gi, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style[\s\S]*?>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/gi, ' ')
     .replace(/&amp;/gi, '&')
