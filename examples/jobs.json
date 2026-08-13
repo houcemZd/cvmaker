@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Senior Node.js Engineer",
+    "company": "Gamma Labs",
+    "location": "Remote",
+    "link": "https://example.com/jobs/node-senior",
+    "description": "Required: Node.js, JavaScript, PostgreSQL, Docker. Preferred: React, ATS domain.",
+    "remote": true,
+    "seniority": "senior"
+  },
+  {
+    "title": "Full-Stack Developer",
+    "company": "Delta Tech",
+    "location": "Tunis",
+    "link": "https://example.com/jobs/fullstack",
+    "description": "Responsibilities: build APIs and frontend features. Required: JavaScript, REST API.",
+    "remote": false,
+    "seniority": "mid"
+  }
+]

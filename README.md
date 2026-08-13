@@ -1,22 +1,21 @@
 # cvmaker
 
-MVP CLI app that tailors a structured CV to a specific job offer while preserving factual accuracy.
+CLI app that tailors a structured CV to job offers and tracks multi-job applications.
 
-## What it does
+## Features
 
-- Parses base CV from structured JSON.
-- Parses job offer from text file, URL, or PDF.
-- Extracts must-have / nice-to-have terms and responsibilities.
-- Scores CV-job alignment and detects strengths/gaps.
-- Tailors CV by reordering skills/experience/project bullets and applying tone presets.
-- Preserves truth by only emphasizing/rephrasing existing CV facts.
-- Produces before/after change summary and optional accept/reject controls.
-- Saves per-job version outputs.
-- Exports Markdown by default; optionally attempts PDF/DOCX export via `pandoc` if available.
+- Tailor one CV to one job source (text, URL, PDF).
+- Discover jobs from URL/RSS/JSON/TXT sources.
+- Normalize and deduplicate jobs into a local inbox.
+- Filter inbox by status, keywords, location, remote, seniority.
+- Shortlist many jobs manually (`--ids`) or automatically (`--top` by CV match).
+- Batch tailor CV outputs for shortlisted/selected jobs.
+- Track application status, notes, reminders, and audit logs.
+- Safe apply flow: explicit confirmation required, no auto-submit.
 
 ## Input format
 
-Use a JSON CV with these sections:
+Use CV JSON sections:
 
 - `summary` (string)
 - `skills` (string[])
@@ -24,44 +23,77 @@ Use a JSON CV with these sections:
 - `projects` ({ name, description, bullets[] }[])
 - `education` ({ degree, school, description? }[])
 
-See `/home/runner/work/cvmaker/cvmaker/examples/cv.json`.
+Examples:
 
-## Usage
+- `/home/runner/work/cvmaker/cvmaker/examples/cv.json`
+- `/home/runner/work/cvmaker/cvmaker/examples/job.txt`
+- `/home/runner/work/cvmaker/cvmaker/examples/jobs.json`
+
+## Commands
 
 ```bash
 cd /home/runner/work/cvmaker/cvmaker
+```
+
+### Single-job tailoring
+
+```bash
 npm start -- --cv examples/cv.json --job examples/job.txt --tone ats --formats md,pdf,docx
 ```
 
-Optional review decision file:
-
-```json
-{
-  "summary": true,
-  "skills": true,
-  "experience": false,
-  "projects": true
-}
-```
-
-Run with:
+### Discover jobs into inbox
 
 ```bash
-npm start -- --cv examples/cv.json --job examples/job.txt --review path/to/decisions.json
+npm start -- discover --source examples/jobs.json
 ```
 
-## Output
+### List/filter inbox
 
-Creates a folder under `/home/runner/work/cvmaker/cvmaker/versions`:
+```bash
+npm start -- inbox --status new --keywords node,javascript --remote true
+```
+
+### Shortlist many jobs
+
+```bash
+npm start -- shortlist --ids <id1,id2>
+npm start -- shortlist --top 3 --cv examples/cv.json
+```
+
+### Batch tailor selected jobs
+
+```bash
+npm start -- batch-tailor --cv examples/cv.json --formats md
+```
+
+### Track updates (status/notes/reminders)
+
+```bash
+npm start -- track --id <jobId> --status tailored --note "ready to apply" --reminder 2026-09-01
+```
+
+### Apply with explicit confirmation
+
+```bash
+npm start -- apply --id <jobId> --confirm YES_APPLY --note "submitted manually"
+```
+
+## Storage and output
+
+- Inbox file: `/home/runner/work/cvmaker/cvmaker/data/jobs-inbox.json`
+- Tailored outputs: `/home/runner/work/cvmaker/cvmaker/versions/<timestamp-job>/`
+
+Each tailored folder includes:
 
 - `tailored-cv.md`
 - `tailored-cv.json`
 - `analysis.json`
-- `tailored-cv.pdf` (if `pandoc` installed and requested)
-- `tailored-cv.docx` (if `pandoc` installed and requested)
+- Optional `tailored-cv.pdf` and `tailored-cv.docx` when `pandoc` is available.
 
-## Quality and safety checks
+## Quality and safety
 
-- Flags potentially unsupported terms introduced in output.
-- Computes ATS must-have coverage.
-- Computes readability proxy (average words per sentence).
+- Fact-preserving tailoring from CV source content.
+- ATS coverage and readability indicators.
+- Unsupported-term detection.
+- Application logs for auditability.
+- Manual confirmation gate before marking applied.
